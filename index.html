@@ -1,0 +1,103 @@
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Computable Numbers</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="k.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+</head>
+
+<html>
+    <body>
+        <h1>An Encoding Scheme Such That All Strings Are Valid Turing Machines</h1>
+
+        <p>This is an encoding scheme such that all strings are valid output-only Turing machines. We will start by defining L:</p>
+        
+        <p>3(2<sup>x</sup>)(2+x) = L</p>
+        <p>where L is the length of the string or number of bits needed for a <em>fully defined</em> non-halting output-only Turing machine.<p>
+          
+        <p>Fully defined means that every state has a transition function telling the machine: what to write (w), where to move the tape head (m), and what state to move to (q). If a state is not fully defined than it is in the set F and is a halting state. Therefore, we can determine the total number of states by calculating the length of the string. That number will always be a power of 2, but we can effectively have fewer states by making states that are unreachable.</p>
+        
+        <p>The tape alphabet, Γ, is {1, 0, ⊔}, but all turing machines encoded this way have an important limitation: they cannot write a ⊔. This limitation does not affect Turing-completness as we will prove later.</p>
+        
+        <p>Therefore, the output-only Turing machine is a 6-Tuple defined as:</p>
+        
+        <p>{Q,Γ,<em>b</em>,δ,q<sub>0</sub>,F}</p>
+        
+        <ul>
+          <li>Q is the set of all states, Where the size of q is a power of 2.</li>
+          <li>Γ is the tape alphabet {0, 1, ⊔}.</li>
+          <li><em>b</em> is ⊔, the only symbol that can appear on the tape infinitely and also cannot be written.</li>
+          <li>δ is the transition function defined by w,m,q, where w is of length 1, m is length 1, and q is length 2<sup>x</sup>.</li>
+          <li>q<sub>0</sub> is the starting state, which is the first n bits where n = L/|Q|</li>
+          <li>F is the set of final states, which are any states that are not fully defined.</li>
+        </ul>
+        
+        <h2>Proof of Turing Completeness:</h2>
+        
+        <p>Consider a Turing machine 𝑀 with finite sets of states 𝑄 and tape symbols Γ, and a transition function 𝛿. Encode each possible transition 𝑡<sub>𝑗</sub> in 𝑀 by a unique prime 𝑝<sub>𝑗</sub>. A transition 𝑡<sub>𝑗</sub> is determined by (𝑞<sub>current</sub>,𝑠<sub>current</sub>,𝑞<sub>next</sub>,𝑠<sub>next</sub>,𝑑), where 𝑞<sub>current</sub>,𝑞<sub>next</sub>∈𝑄, 𝑠<sub>current</sub>,𝑠<sub>next</sub>∈Γ, and 𝑑∈{Left,Right}. Let 𝛼<sub>𝑗</sub>=𝑓(𝑞<sub>current</sub>,𝑠<sub>current</sub>,𝑞<sub>next</sub>,𝑠<sub>next</sub>,𝑑) be a bijective encoding of this 5-tuple as a single natural number via a standard pairing function, such as the Cantor pairing function, composed multiple times. For example, we can assign a unique natural number code to each element of 𝑄, Γ, and {Left,Right}, then use the Cantor pairing function 𝜋(𝑥,𝑦)=<span class="css-fraction"><span class="numerator">1</span><span class="denominator">2</span></span>(𝑥+𝑦)(𝑥+𝑦+1)+𝑦 as follows:</p>
+        
+        <p><ul><li>𝑎=𝜋(code(𝑞<sub>current</sub>),code(𝑠<sub>current</sub>))</li>
+        <li>𝑏=𝜋(code(𝑞<sub>next</sub>),code(𝑠<sub>next</sub>))</li>
+        <li>𝑐=𝜋(𝑏,code(𝑑))</li>
+        <li>𝛼<sub>𝑗</sub>=𝑓(𝑞<sub>current</sub>,𝑠<sub>current</sub>,𝑞<sub>next</sub>,𝑠<sub>next</sub>,𝑑)=𝜋(𝑎,𝑐)</li>
+        </ul></p>
+        <p>
+        Define an overall code
+        <div class="formula">
+        $$E(M) = \prod_j p_j^{\alpha_j}$$
+        </div>
+        <p>
+        where the product extends over every transition 𝑡<sub>𝑗</sub> in 𝑀. Represent 𝐸(𝑀) on a binary-only tape by writing its base-10 digits 𝑑<sub>1</sub>…𝑑<sub>𝑘</sub> in binary, including binary delimiters (e.g., "1111") to separate consecutive decimal digits, using a fixed number of bits (e.g., 4 bits) for each decimal digit.</p>
+        
+        <p>Construct a universal machine 𝑈
+         that operates purely in the binary alphabet {0,1}
+         and does the following:
+        
+          Interprets the tape contents as a string of decimal digits 𝑑<sub>1</sub>…𝑑<sub>𝑘</sub> mof 𝐸(𝑀).
+        Uses long division and repeated subtraction in binary to detect for each prime 𝑝<sub>𝑗</sub> the largest exponent 𝛼<sub>𝑗</sub> such that 𝑝<sup>𝛼<sub>𝑗</sub></sup><sub>𝑗</sub> divides 𝐸(𝑀).
+        Reconstructs every transition of 𝑀. This is done by applying the inverse function 𝑓<sup>−1</sup>
+         to each 𝛼<sub>𝑗</sub>
+         to obtain the original 5-tuple (𝑞<sub>current</sub>,𝑠<sub>current</sub>,𝑞<sub>next</sub>,𝑠<sub>next</sub>,𝑑). Since 𝑓
+         is bijective, 𝑓<sup>−1</sup>
+         is well-defined.
+        Step (2) can be carried out via elementary computations in binary: integer division, primality checks, and exponent counting are all partial recursive functions, hence can be computed by some Turing machine on {0,1} alone.</p>
+        
+        <p>Once 𝑈 has recovered 𝛼𝑗 for each 𝑗, it obtains the full transition table of 𝑀 and simulates 𝑀 step-by-step on a separate work region of the tape. Whenever 𝑀's head in state 𝑞current scans symbol 𝑠current, the machine 𝑈 references the 𝛼𝑗 that encodes the transition (𝑞current,𝑠current,𝑞next,𝑠next,𝑑). It writes the correct symbol 𝑠next on the work tape (only 0 or 1, encoding the symbols of 𝑀 in binary), updates its own internal binary-encoded "state" to match 𝑞next, and shifts its simulated head location one cell left or right, also tracked in binary. This process continues until 𝑀 would halt.</p>
+        
+        <p>Since 𝑈 itself is a Turing machine that writes only the symbols 0 and 1 but can perform prime factorization and all associated arithmetic (including encoding/decoding using 𝑓 and 𝑓−1), it follows that a machine restricted to writing 0 and 1 can indeed simulate any algorithm.</p>
+        
+        <p>Therefore, a binary Turing machine is Turing complete. □</p>
+        
+        <p>The list of all these turing machines is effectively a list of all computable numbers with many repeats and also many patterns of changing 1s and 0s that are not representative of a number.</p>
+        
+        <h1>𝕂 :</h1>
+        
+          <label for="program">Enter a program:</label><br>
+          <input type="text" id="program" name="program" value="0"><br>
+        
+        <button class="rand" onclick="rand()">Random</button>
+        
+          <div id="format">
+            <input type="radio" id="binary" name="input_format" value="binary" checked="checked">
+            <label for="binary">Binary</label><br>
+            <input type="radio" id="hex" name="input_format" value="hex">
+            <label for="hex">Hex</label><br>
+            <input type="radio" id="ASCII" name="input_format" value="ascii">
+            <label for="ascii">ASCII</label><br>
+          </div>
+        
+          <button class="run" onclick="run()">Run</button>
+        
+        <div id="allTM">
+          <div id="i">
+            <p>Program:</p>
+            <div id="display_program"></div>
+            <p>Output:</p>
+            <div id="output"></div>
+          </div>
+        </div>
+    </body>
+</html>
+
