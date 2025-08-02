@@ -312,7 +312,7 @@ window.onload = function () {
     var stateInstructionSize = getStateInstructionSize(len);
   
     mainMachine = new Machine(decodedProgram, stateInstructionSize);
-    console.log(mainMachine);
+    // console.log(mainMachine);
     // possible approach: run 4 machines to get a 4-bit digit?
   
     document.getElementById("display_program").innerText = `${decodedProgram}`;
