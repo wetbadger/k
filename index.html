@@ -64,9 +64,9 @@
          is well-defined.
         Step (2) can be carried out via elementary computations in binary: integer division, primality checks, and exponent counting are all partial recursive functions, hence can be computed by some Turing machine on {0,1} alone.</p>
         
-        <p>Once 𝑈 has recovered 𝛼𝑗 for each 𝑗, it obtains the full transition table of 𝑀 and simulates 𝑀 step-by-step on a separate work region of the tape. Whenever 𝑀's head in state 𝑞current scans symbol 𝑠current, the machine 𝑈 references the 𝛼𝑗 that encodes the transition (𝑞current,𝑠current,𝑞next,𝑠next,𝑑). It writes the correct symbol 𝑠next on the work tape (only 0 or 1, encoding the symbols of 𝑀 in binary), updates its own internal binary-encoded "state" to match 𝑞next, and shifts its simulated head location one cell left or right, also tracked in binary. This process continues until 𝑀 would halt.</p>
+        <p>Once 𝑈 has recovered 𝛼<sub>𝑗</sub> for each 𝑗, it obtains the full transition table of 𝑀 and simulates 𝑀 step-by-step on a separate work region of the tape. Whenever 𝑀's head in state 𝑞current scans symbol 𝑠<sub>current</sub>, the machine 𝑈 references the 𝛼<sub>𝑗</sub> that encodes the transition (𝑞<sub>current</sub>,𝑠<sub>current</sub>,𝑞<sub>next</sub>,𝑠<sub>next</sub>,𝑑). It writes the correct symbol 𝑠next on the work tape (only 0 or 1, encoding the symbols of 𝑀 in binary), updates its own internal binary-encoded "state" to match 𝑞<sub>next</sub>, and shifts its simulated head location one cell left or right, also tracked in binary. This process continues until 𝑀 would halt.</p>
         
-        <p>Since 𝑈 itself is a Turing machine that writes only the symbols 0 and 1 but can perform prime factorization and all associated arithmetic (including encoding/decoding using 𝑓 and 𝑓−1), it follows that a machine restricted to writing 0 and 1 can indeed simulate any algorithm.</p>
+        <p>Since 𝑈 itself is a Turing machine that writes only the symbols 0 and 1 but can perform prime factorization and all associated arithmetic (including encoding/decoding using 𝑓 and 𝑓<sup>−1</sup>), it follows that a machine restricted to writing 0 and 1 can indeed simulate any algorithm.</p>
         
         <p>Therefore, a binary Turing machine is Turing complete. □</p>
         
